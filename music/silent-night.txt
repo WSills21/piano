@@ -1,0 +1,14 @@
+title: Silent Night
+composer: Franz Xaver Gruber
+genre: Holiday
+level: 2
+tags: broken chords, 3/4 time
+key: 0
+time: 3/4
+tempo: 84
+marking: Calmly
+about: The left hand rocks through broken chords. Learn those shapes first.
+R: !p G4q.:2 A4e G4q | E4h.:1 | G4q.:2 A4e G4q | E4h.:1 | D5h:5 D5q | B4h.:3 | C5h:4 C5q | G4h.:1 | A4h:2 A4q | C5q.:4 B4e A4q | G4q.:2 A4e G4q | E4h.:1
+R: A4h:2 A4q | C5q.:4 B4e A4q | G4q.:2 A4e G4q | E4h.:1 | !mf D5h:4 D5q | F5q.:5 D5e B4q:2 | C5h.:3 | E5h.:5 | !p C5q:4 G4:2 E4:1 | G4q.:4 F4e:3 D4q:2 | C4h.~:1 | C4h.
+L: C3q:5 E3:3 G3:1 | C3 E3 G3 | C3 E3 G3 | C3 E3 G3 | B2:5 D3:4 G3:1 | B2 D3 G3 | C3:5 E3:3 G3:1 | C3 E3 G3 | C3:5 F3:2 A3:1 | C3 F3 A3 | C3:5 E3:3 G3:1 | C3 E3 G3
+L: C3:5 F3:2 A3:1 | C3 F3 A3 | C3:5 E3:3 G3:1 | C3 E3 G3 | B2:5 D3:4 G3:1 | B2 D3 G3 | C3:5 E3:3 G3:1 | C3 E3 G3 | C3 E3 G3 | B2:5 D3:4 G3:1 | C3:5 E3:3 G3:1 | C3h.:5

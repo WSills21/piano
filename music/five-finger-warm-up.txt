@@ -1,0 +1,12 @@
+title: Five-Finger Warm-Up
+composer: Claude
+genre: Exercise
+level: 1
+tags: C position, warm-up, hands together
+key: 0
+time: 4/4
+tempo: 72
+marking: Evenly
+about: Play each hand alone first, then together. Keep every note the same length and loudness.
+R: |: C4q:1 D4:2 E4:3 F4:4 | G4:5 F4:4 E4:3 D4:2 | C4:1 E4:3 D4:2 F4:4 | E4:3 G4:5 F4:4 D4:2 | C4:1 E4:3 G4:5 E4:3 | D4:2 F4:4 D4:2 F4:4 | E4:3 D4:2 C4:1 D4:2 | C4w:1 :|
+L: |: C3q:5 D3:4 E3:3 F3:2 | G3:1 F3:2 E3:3 D3:4 | C3:5 E3:3 D3:4 F3:2 | E3:3 G3:1 F3:2 D3:4 | C3:5 E3:3 G3:1 E3:3 | D3:4 F3:2 D3:4 F3:2 | E3:3 D3:4 C3:5 D3:4 | C3w:5 :|

@@ -1,0 +1,14 @@
+title: Minuet in G (first half)
+composer: Christian Petzold
+genre: Classical
+level: 3
+tags: G major, hands independent, 3/4 time
+key: 1
+time: 3/4
+tempo: 104
+marking: Gracefully
+about: Long credited to Bach, from Anna Magdalena's notebook. A good goal to work toward.
+R: !mf D5q:5 G4e:1 A4 B4 C5 | D5q:5 G4:1 G4 | E5:3 C5e:1 D5 E5 F#5 | G5q:5 G4:1 G4 | C5:4 D5e:5 C5 B4 A4 | B4q:3 C5e:4 B4 A4 G4 | F#4q:2 G4e:1 A4:2 B4:3 G4:1 | A4h.:2
+R: D5q:5 G4e:1 A4 B4 C5 | D5q:5 G4:1 G4 | E5:3 C5e:1 D5 E5 F#5 | G5q:5 G4:1 G4 | C5:4 D5e:5 C5 B4 A4 | B4q:3 C5e:4 B4 A4 G4 | A4q:3 B4e:4 A4 G4 F#4:1 | G4h.:2
+L: [G3 B3 D4]h:5,3,1 A3q:4 | B3h.:3 | C4h.:2 | B3h.:3 | A3h.:4 | G3h.:5 | D4q:1 B3:2 G3:4 | D4:1 D3e:5 C4:1 B3:2 A3:3
+L: B3h:2 A3q:3 | G3:4 B3:2 G3:4 | C4h.:1 | B3q:2 C4e:1 B3:2 A3:3 G3:4 | A3h:2 F#3q:4 | G3h:3 B3q:1 | C4:2 D4:1 D3:5 | G3h:2 G2q:5

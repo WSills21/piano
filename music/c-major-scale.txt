@@ -1,0 +1,12 @@
+title: C Major Scale
+composer: Traditional
+genre: Exercise
+level: 1
+tags: scales, thumb under
+key: 0
+time: 4/4
+tempo: 72
+marking: Steady
+about: Right hand, left hand, then both. Watch the thumb tuck under after finger 3.
+R: C4q:1 D4:2 E4:3 F4:1 | G4:2 A4:3 B4:4 C5:5 | C5:5 B4:4 A4:3 G4:2 | F4:1 E4:3 D4:2 C4:1 | rw | rw | rw | rw | C4q:1 D4:2 E4:3 F4:1 | G4:2 A4:3 B4:4 C5:5 | C5:5 B4:4 A4:3 G4:2 | F4:1 E4:3 D4:2 C4:1
+L: rw | rw | rw | rw | C3q:5 D3:4 E3:3 F3:2 | G3:1 A3:3 B3:2 C4:1 | C4:1 B3:2 A3:3 G3:1 | F3:2 E3:3 D3:4 C3:5 | C3q:5 D3:4 E3:3 F3:2 | G3:1 A3:3 B3:2 C4:1 | C4:1 B3:2 A3:3 G3:1 | F3:2 E3:3 D3:4 C3:5

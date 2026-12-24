@@ -1,0 +1,14 @@
+title: Jingle Bells
+composer: James Lord Pierpont
+genre: Holiday
+level: 2
+tags: C position, left-hand pairs
+key: 0
+time: 4/4
+tempo: 120
+marking: Merrily
+about: The chorus. The right hand stays put while the left learns three two-note shapes.
+R: !f E4q:3 E4 E4h | E4q E4 E4h | E4q:3 G4:5 C4q.:1 D4e:2 | E4w:3 | F4q:4 F4 F4q. F4e | F4q E4:3 E4 E4e E4 | E4q:3 D4:2 D4 E4 | D4h:2 G4:5
+R: E4q:3 E4 E4h | E4q E4 E4h | E4q:3 G4:5 C4q.:1 D4e:2 | E4w:3 | F4q:4 F4 F4q. F4e | F4q E4:3 E4 E4e E4 | G4q:5 G4 F4 D4 | C4w:1
+L: [C3 G3]w:5,1 | [C3 G3] | [C3 G3] | [C3 G3] | [C3 A3]:5,1 | [C3 G3]:5,1 | [B2 G3]:5,1 | [B2 G3]
+L: [C3 G3]w:5,1 | [C3 G3] | [C3 G3] | [C3 G3] | [C3 A3]:5,1 | [C3 G3]:5,1 | [B2 G3]:5,1 | [C3 G3]:5,1

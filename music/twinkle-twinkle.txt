@@ -1,0 +1,12 @@
+title: Twinkle, Twinkle, Little Star
+composer: Traditional
+genre: Folk
+level: 1
+tags: famous melodies, hands together
+key: 0
+time: 4/4
+tempo: 88
+marking: Gently
+about: The left hand moves in half notes under a tune you already know.
+R: !p C4q:1 C4 G4:4 G4 | A4:5 A4 G4h:4 | F4q:3 F4 E4:2 E4 | D4:2 D4 C4h:1 | !mf G4q:5 G4 F4:4 F4 | E4:3 E4 D4h:2 | G4q:5 G4 F4:4 F4 | E4:3 E4 D4h:2 | !p C4q:1 C4 G4:4 G4 | A4:5 A4 G4h:4 | F4q:3 F4 E4:2 E4 | D4:2 D4 C4h:1
+L: C3h:5 E3:3 | F3:2 E3:3 | D3:4 C3:5 | G3:1 C3:5 | E3:3 D3:4 | C3:5 G3:1 | E3:3 D3:4 | C3:5 G3:1 | C3:5 E3:3 | F3:2 E3:3 | D3:4 C3:5 | G3:1 C3:5

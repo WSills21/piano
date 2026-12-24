@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' data:; object-src 'none'; base-uri 'none'">
+<title>Piano Music</title>
+<meta name="theme-color" content="#e9edf2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151b24" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Piano">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="library">
+  <aside><h1>Piano Music</h1><nav id="nav" aria-label="Library"></nav></aside>
+  <main id="main">
+    <header class="libbar">
+      <h2 id="heading">All music</h2>
+      <input id="search" type="search" placeholder="Search music" aria-label="Search music" autocomplete="off">
+      <select id="sort" aria-label="Sort by"><option value="level">By level</option><option value="title">By title</option><option value="composer">By composer</option><option value="added">Newest first</option></select>
+      <button id="settings" class="btn" type="button">Backup and help</button>
+      <button id="add" class="btn primary" type="button">Add music</button>
+    </header>
+    <div id="setbar" class="row"></div>
+    <p id="empty" hidden></p>
+    <div id="list" class="list"></div>
+  </main>
+</div>
+<div id="reader" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

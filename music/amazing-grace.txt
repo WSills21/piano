@@ -1,0 +1,13 @@
+title: Amazing Grace
+composer: Traditional
+genre: Hymn
+level: 2
+tags: G major, pickup notes, 3/4 time
+key: 1
+time: 3/4
+pickup: 1
+tempo: 80
+marking: Flowing
+about: Your first F sharp, tucked in the left hand's D chord.
+R: !mp D4q:1 | G4h:3 B4e:5 G4:3 | B4h:5 A4q | G4h:3 E4q:2 | D4h:1 D4q | G4h:2 B4e:4 G4:2 | B4h:3 A4q:2 | D5h.~:5 | D5h B4q:3 | !mf D5h:5 B4e:3 G4:1 | B4h:3 A4q:2 | G4h:3 E4q:2 | D4h:1 D4q | !mp G4h:3 B4e:5 G4:3 | B4h:5 A4q | G4h.~:3 | G4h
+L: rq | [G2 D3]h.:5,1 | [G2 D3] | [C3 G3]:5,1 | [G2 D3]:5,1 | [G2 D3] | [G2 D3] | [D3 F#3]:3,1 | [D3 F#3] | [G2 D3]:5,1 | [G2 D3] | [C3 G3]:5,1 | [G2 D3]:5,1 | [G2 D3] | [D3 F#3]:3,1 | [G2 D3]~:5,1 | [G2 D3]h

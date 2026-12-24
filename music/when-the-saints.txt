@@ -1,0 +1,13 @@
+title: When the Saints Go Marching In
+composer: Traditional
+genre: Folk
+level: 1
+tags: C position, pickup notes
+key: 0
+time: 4/4
+pickup: 3
+tempo: 120
+marking: Brightly
+about: The tune starts on beat 2. Count "one" before you play.
+R: !mf C4q:1 E4:3 F4:4 | G4w:5 | rq C4q:1 E4 F4 | G4w:5 | rq C4q:1 E4 F4 | G4h:5 E4:3 | C4:1 E4:3 | D4w:2 | rq E4q:3 E4 D4 | C4h.:1 C4q | E4h:3 G4:5 | G4q:5 F4h.:4 | rh E4q:3 F4 | G4h:5 E4:3 | C4:1 D4:2 | C4w:1
+L: rh. | C3h:5 G3:1 | C3w:5 | C3h:5 G3:1 | C3w:5 | C3h:5 G3:1 | C3:5 G3:1 | G3w:1 | G3w | C3h:5 G3:1 | C3:5 E3:3 | F3w:2 | F3w | C3h:5 G3:1 | C3:5 G3:1 | C3w:5

@@ -1,0 +1,14 @@
+title: Ode to Joy
+composer: Ludwig van Beethoven
+genre: Classical
+level: 1
+tags: C position, famous melodies
+key: 0
+time: 4/4
+tempo: 96
+marking: Joyfully
+about: Beethoven's Ninth Symphony theme, arranged so neither hand leaves C position.
+R: !mf E4q:3 E4 F4 G4 | G4 F4 E4 D4 | C4:1 C4 D4 E4 | E4q.:3 D4e D4h | E4q:3 E4 F4 G4 | G4 F4 E4 D4 | C4:1 C4 D4 E4 | D4q.:2 C4e C4h
+R: !p D4q:2 D4 E4 C4 | D4 E4e:3 F4 E4q C4 | D4 E4e:3 F4 E4q D4 | C4:1 D4 rh | !f E4q:3 E4 F4 G4 | G4 F4 E4 D4 | C4:1 C4 D4 E4 | D4q.:2 C4e C4h
+L: C3w:5 | G3w:1 | C3w:5 | G3w:1 | C3w:5 | G3w:1 | C3w:5 | G3h:1 C3:5
+L: G3h:1 C3:5 | G3:1 C3:5 | G3:1 E3:3 | rh G3h:1 | C3w:5 | G3w:1 | C3w:5 | G3h:1 C3:5

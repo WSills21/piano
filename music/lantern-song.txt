@@ -1,0 +1,14 @@
+title: Lantern Song
+composer: Claude
+genre: Original
+level: 2
+tags: A minor, broken chords, expressive
+key: 0
+time: 4/4
+tempo: 84
+marking: Quietly glowing
+about: An original piece in A minor. Let the left hand stay softer than the tune.
+R: !p E5h:5 D5q C5 | D5h.:4 B4q:2 | C5h:3 B4q A4 | B4w:2 | E5h:5 D5q C5 | D5h:4 B4:2 | C5q:4 B4:3 A4:2 G#4:1 | A4w:2
+R: !mf C5q:3 D5 E5h:5 | D5q:4 C5 B4h:2 | A4q:1 B4 C5h:3 | B4h.:2 rq | !p E5h:5 D5q C5 | A4h:1 C5:3 | B4q:3 C5:4 B4:3 G#4:1 | A4w:2
+L: A2q:5 C3:3 E3:1 C3 | G2:5 B2:3 D3:1 B2 | F2:5 A2:3 C3:1 A2 | E2:5 G#2:3 B2:1 G#2 | A2:5 C3:3 E3:1 C3 | G2:5 B2:3 D3:1 B2 | E2:5 G#2:3 B2:1 G#2 | A2w:5
+L: C3q:5 E3:3 G3:1 E3 | G2:5 B2:3 D3:1 B2 | F2:5 A2:3 C3:1 A2 | E2:5 G#2:3 B2:1 G#2 | A2:5 C3:3 E3:1 C3 | F2:5 A2:3 C3:1 A2 | E2:5 G#2:3 B2:1 G#2 | A2w:5

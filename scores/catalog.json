@@ -1,0 +1,149 @@
+[
+ {
+  "id": "amazing-grace",
+  "title": "Amazing Grace",
+  "composer": "Traditional",
+  "genre": "Hymn",
+  "level": 2,
+  "tags": [
+   "G major",
+   "pickup notes",
+   "3/4 time"
+  ],
+  "about": "Your first F sharp, tucked in the left hand's D chord.",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "c-major-scale",
+  "title": "C Major Scale",
+  "composer": "Traditional",
+  "genre": "Exercise",
+  "level": 1,
+  "tags": [
+   "scales",
+   "thumb under"
+  ],
+  "about": "Right hand, left hand, then both. Watch the thumb tuck under after finger 3.",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "first-steps",
+  "title": "First Steps",
+  "composer": "Claude",
+  "genre": "Lesson",
+  "level": 1,
+  "tags": [
+   "C position",
+   "hands take turns"
+  ],
+  "about": "Both hands stay in C position and take turns, so you only read one line at a time.",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "five-finger-warm-up",
+  "title": "Five-Finger Warm-Up",
+  "composer": "Claude",
+  "genre": "Exercise",
+  "level": 1,
+  "tags": [
+   "C position",
+   "warm-up",
+   "hands together"
+  ],
+  "about": "Play each hand alone first, then together. Keep every note the same length and loudness.",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "jingle-bells",
+  "title": "Jingle Bells",
+  "composer": "James Lord Pierpont",
+  "genre": "Holiday",
+  "level": 2,
+  "tags": [
+   "C position",
+   "left-hand pairs"
+  ],
+  "about": "The chorus. The right hand stays put while the left learns three two-note shapes.",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "lantern-song",
+  "title": "Lantern Song",
+  "composer": "Claude",
+  "genre": "Original",
+  "level": 2,
+  "tags": [
+   "A minor",
+   "broken chords",
+   "expressive"
+  ],
+  "about": "An original piece in A minor. Let the left hand stay softer than the tune.",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "minuet-in-g",
+  "title": "Minuet in G (first half)",
+  "composer": "Christian Petzold",
+  "genre": "Classical",
+  "level": 3,
+  "tags": [
+   "G major",
+   "hands independent",
+   "3/4 time"
+  ],
+  "about": "Long credited to Bach, from Anna Magdalena's notebook. A good goal to work toward.",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "ode-to-joy",
+  "title": "Ode to Joy",
+  "composer": "Ludwig van Beethoven",
+  "genre": "Classical",
+  "level": 1,
+  "tags": [
+   "C position",
+   "famous melodies"
+  ],
+  "about": "Beethoven's Ninth Symphony theme, arranged so neither hand leaves C position.",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "silent-night",
+  "title": "Silent Night",
+  "composer": "Franz Xaver Gruber",
+  "genre": "Holiday",
+  "level": 2,
+  "tags": [
+   "broken chords",
+   "3/4 time"
+  ],
+  "about": "The left hand rocks through broken chords. Learn those shapes first.",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "twinkle-twinkle",
+  "title": "Twinkle, Twinkle, Little Star",
+  "composer": "Traditional",
+  "genre": "Folk",
+  "level": 1,
+  "tags": [
+   "famous melodies",
+   "hands together"
+  ],
+  "about": "The left hand moves in half notes under a tune you already know.",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "when-the-saints",
+  "title": "When the Saints Go Marching In",
+  "composer": "Traditional",
+  "genre": "Folk",
+  "level": 1,
+  "tags": [
+   "C position",
+   "pickup notes"
+  ],
+  "about": "The tune starts on beat 2. Count \"one\" before you play.",
+  "added": "2026-12-24"
+ }
+]
