@@ -2,7 +2,7 @@
 const FILES = {
  "index.html": "6ade045d8d30",
  "manifest.webmanifest": "844a2db3fb3b",
- "css/app.css": "720a5e651c3b",
+ "css/app.css": "cc45d888a4b3",
  "js/app.js": "13638ff05554",
  "js/db.js": "9aed49faa435",
  "js/engine-worker.js": "04e52dc095e9",
@@ -10,7 +10,7 @@ const FILES = {
  "js/engrave.js": "bed618e44d5b",
  "js/ink.js": "251df7e76916",
  "js/player.js": "0329edf5bd29",
- "js/reader.js": "d6caf3b1dc52",
+ "js/reader.js": "6a6c77988cf0",
  "js/scan.js": "4ea1236aa16d",
  "js/ui.js": "a7be27d2a0f4",
  "js/zip.js": "58f2a93decdb",
@@ -43,7 +43,7 @@ const FILES = {
  "vendor/verovio/verovio-module.mjs": "4fc4601c14bc",
  "vendor/verovio/verovio.mjs": "911d51e1dd6b"
 };
-const CACHE = 'piano-55c03d8445';
+const CACHE = 'piano-cd2fe38f4a';
 
 // Keep a full offline copy. Only files whose contents changed are downloaded again.
 self.addEventListener('install', e => e.waitUntil((async () => {

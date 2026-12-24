@@ -53,6 +53,7 @@ export function close(notify = true) {
   if (notify) r.onclose();
 }
 
+const showFingers = () => localStorage.fingers !== 'off';
 const noteSize = () => Number(localStorage.noteSize) || 52;
 
 /* ---------- layout ---------- */
@@ -131,6 +132,7 @@ function show(r) {
     r.ink.attach(el, scoreFrame(r.boxes));
     placeCursor(r, r.player.now); drawLoop(r);
   }
+  r.stage.classList.toggle('no-fingers', !showFingers());
   r.stage.classList.toggle('marking', r.marking); r.ink.active = r.marking;
   drawPager(r);
 }
@@ -225,7 +227,7 @@ function drawTop(r) {
   r.top.replaceChildren(...[iconBtn('back', 'Back to library', () => close()),
     h('div', { class: 'who' }, h('strong', {}, p.title), h('span', {}, r.queue ? `${r.queue.name}, ${r.queue.index + 1} of ${r.queue.items.length}` : p.composer)),
     r.pager,
-    r.isScan ? null : h('button', { class: 'btn quiet', type: 'button', onclick: () => settings(r) }, 'Size and key'),
+    r.isScan ? null : h('button', { class: 'btn quiet', type: 'button', onclick: () => settings(r) }, 'Display'),
     fav, iconBtn('pen', 'Mark up the music', () => setMarking(r, !r.marking))].filter(Boolean));
 }
 function drawPager(r) {
@@ -270,10 +272,13 @@ function settings(r) {
   const resize = d => { localStorage.noteSize = Math.max(30, Math.min(100, noteSize() + d)); size.textContent = noteSize(); run(); };
   const shift = d => { r.transpose = d === 0 ? 0 : Math.max(-11, Math.min(11, r.transpose + d)); keyText(); r.saveInfo({ transpose: r.transpose }); run(); };
   keyText();
-  sheet('Size and key',
+  sheet('Display',
+    h('label', { class: 'setting' }, h('span', {}, 'Finger numbers'), h('input', { type: 'checkbox', class: 'switch', role: 'switch', checked: showFingers(), onchange: e => {
+      localStorage.fingers = e.target.checked ? 'on' : 'off'; r.stage.classList.toggle('no-fingers', !e.target.checked);
+    } })),
     h('div', { class: 'setting' }, h('span', {}, 'Note size'), h('div', { class: 'stepper' }, iconBtn('minus', 'Smaller notes', () => resize(-6)), size, iconBtn('plus', 'Larger notes', () => resize(6)))),
     h('div', { class: 'setting' }, h('span', {}, 'Key'), h('div', { class: 'stepper wide' }, iconBtn('minus', 'Down a half step', () => shift(-1)), key, iconBtn('plus', 'Up a half step', () => shift(1)))),
-    h('p', { class: 'note' }, 'Written fingerings stay the same when you change key, so check that they still suit your hand.'),
+    h('p', { class: 'note' }, 'Finger numbers stay the same when you change key, so check that they still suit your hand.'),
     h('div', { class: 'row end' }, h('button', { class: 'btn', onclick: () => shift(0) }, 'Original key')));
 }
 function setMarking(r, on) {
