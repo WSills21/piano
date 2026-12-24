@@ -2,17 +2,19 @@
 const FILES = {
  "index.html": "6ade045d8d30",
  "manifest.webmanifest": "844a2db3fb3b",
- "css/app.css": "cc45d888a4b3",
- "js/app.js": "13638ff05554",
+ "css/app.css": "af1c9a642b0b",
+ "js/app.js": "99efd428f89d",
  "js/db.js": "9aed49faa435",
  "js/engine-worker.js": "04e52dc095e9",
  "js/engine.js": "08b337fadc95",
  "js/engrave.js": "bed618e44d5b",
  "js/ink.js": "251df7e76916",
- "js/player.js": "0329edf5bd29",
+ "js/pitch.js": "d27013889265",
+ "js/player.js": "04c0dfa5b5de",
  "js/reader.js": "6a6c77988cf0",
  "js/scan.js": "4ea1236aa16d",
- "js/ui.js": "a7be27d2a0f4",
+ "js/tools.js": "92c3acd2a57a",
+ "js/ui.js": "3866c12feaea",
  "js/zip.js": "58f2a93decdb",
  "icons/icon-180.png": "bc033559fb7d",
  "icons/icon-192.png": "3e545d8c4e6c",
@@ -43,7 +45,7 @@ const FILES = {
  "vendor/verovio/verovio-module.mjs": "4fc4601c14bc",
  "vendor/verovio/verovio.mjs": "911d51e1dd6b"
 };
-const CACHE = 'piano-cd2fe38f4a';
+const CACHE = 'piano-1d007beb62';
 
 // Keep a full offline copy. Only files whose contents changed are downloaded again.
 self.addEventListener('install', e => e.waitUntil((async () => {

@@ -25,7 +25,7 @@ Then `R:` and `L:` lines, one per hand. Repeat them for more lines; both hands n
 Levels: 1 First pieces (one hand position, no reaches), 2 Beginner, 3 Late beginner, 4 Intermediate, 5 Advanced. Give fingerings at levels 1-3 wherever the hand moves.
 
 ## Code
-- `js/app.js` library, forms, import, backup. `js/reader.js` page display, playback controls. `js/player.js` sound. `js/ink.js` markings. `js/scan.js` photo flattening. `js/engine*.js` + `engrave.js` Verovio worker. `js/db.js` IndexedDB.
+- `js/app.js` library, forms, import, backup. `js/reader.js` page display, playback controls. `js/player.js` sound. `js/tools.js` standalone metronome and tuner (`js/pitch.js` detects pitch). `js/ink.js` markings. `js/scan.js` photo flattening. `js/engine*.js` + `engrave.js` Verovio worker. `js/db.js` IndexedDB.
 - After changing any app file, run the build, or installed iPads never see the change.
 - While developing, open `/?nosw` so the offline cache does not serve old files.
 - Avoid class names Verovio uses inside SVG (`note`, `staff`, `measure`, `stem`, ...) in unscoped CSS.

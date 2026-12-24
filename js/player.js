@@ -103,15 +103,30 @@ export class Player {
   }
 }
 
-// Plain metronome, for scanned music.
+// The iPad needs a different audio mode while the microphone is in use.
+export function micMode(on) { audio(); try { if (navigator.audioSession) navigator.audioSession.type = on ? 'play-and-record' : 'playback'; } catch {} }
+
+// A steady reference note. Overtones keep low notes audible on small speakers.
+export class Tone {
+  play(freq) {
+    audio(); this.stop();
+    const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.setPeriodicWave(ctx.createPeriodicWave(new Float32Array(7), new Float32Array([0, 1, .5, .3, .18, .1, .06])));
+    o.frequency.value = freq; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.32, t + .04);
+    o.connect(g).connect(out); o.start(); this.on = { o, g };
+  }
+  stop() { if (!this.on) return; const { o, g } = this.on, t = ctx.currentTime; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .03); o.stop(t + .25); this.on = null; }
+}
+
+// Plain metronome, for scanned music and the metronome tool.
 export class Metronome {
   constructor(bpm, beats) { this.bpm = bpm; this.beats = beats; }
   start() {
     audio(); this.on = true; this.n = 0; this.t = ctx.currentTime + 0.1;
     this.bus = ctx.createGain(); this.bus.connect(out);
     this.timer = setInterval(() => {
-      if (ctx.state !== 'running') { this.t = ctx.currentTime + 0.1; return; }
-      while (this.t < ctx.currentTime + 0.15) { click(this.bus, this.t, this.beats > 1 && this.n % this.beats === 0); this.n++; this.t += 60 / this.bpm; }
+      if (ctx.state !== 'running' || !ctx.currentTime) { this.t = ctx.currentTime + 0.1; return; }
+      while (this.t < ctx.currentTime + 0.15) { const i = this.n % this.beats; click(this.bus, this.t, this.beats > 1 && i === 0); if (this.onbeat) setTimeout(() => this.on && this.onbeat(i), (this.t - ctx.currentTime) * 1000); this.n++; this.t += 60 / this.bpm; }
     }, 25);
   }
   stop() { this.on = false; clearInterval(this.timer); this.bus?.disconnect(); }

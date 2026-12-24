@@ -4,6 +4,7 @@ import { engine } from './engine.js';
 import { zip, unzip } from './zip.js';
 import { scanPhotos } from './scan.js';
 import { openReader } from './reader.js';
+import { metronomeSheet, tunerSheet } from './tools.js';
 
 const LEVELS = { 1: 'First pieces', 2: 'Beginner', 3: 'Late beginner', 4: 'Intermediate', 5: 'Advanced' };
 const $ = id => document.getElementById(id);
@@ -57,6 +58,7 @@ function draw() {
   const genres = [...new Set(shown.map(p => p.genre).filter(Boolean))].sort(), scroll = $('nav').scrollLeft;
   $('nav').replaceChildren(
     item('All music', { type: 'all' }, shown.length), item('Favorites', { type: 'fav' }, n(p => p.fav)), item('Recently played', { type: 'recent' }, n(p => p.last)),
+    h('h3', {}, 'Tools'), h('button', { type: 'button', class: 'tool', onclick: metronomeSheet }, icon('metro'), 'Metronome'), h('button', { type: 'button', class: 'tool', onclick: tunerSheet }, icon('tuner'), 'Tuner'),
     h('h3', {}, 'Setlists'), ...[...sets].map(([id, s]) => item(s.name, { type: 'set', id }, s.items.filter(find).length)),
     h('button', { type: 'button', class: 'new', onclick: () => editSet() }, icon('plus'), 'New setlist'),
     h('h3', {}, 'Level'), ...Object.entries(LEVELS).filter(([l]) => n(p => p.level === +l)).map(([l, t]) => item(t, { type: 'level', id: +l }, n(p => p.level === +l))),
