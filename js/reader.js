@@ -102,10 +102,13 @@ function buildPlayer(r, { timemap, midi }, byId, staffOf, pos) {
   r.baseBpm = bpm; r.bpm ??= r.piece.tempo ?? bpm; r.spans = spans; r.unitMs = spans[0] ? (spans.at(-1).end - spans.at(-1).t) / Math.max(1, Math.round((spans.at(-1).qe - spans.at(-1).q) / unit)) : 600;
   r.beats = Math.max(1, Math.round(b * 4 / bt / unit));
   r.player = new Player({ notes, ticks, end, onframe: t => follow(r, t), onstop: done => { if (R !== r) return; if (done) { light(r, []); placeCursor(r, 0); turnTo(r, 0); } r.sync?.(); } });
+  r.metro ??= new Metronome(clickBpm(r), r.beats);      // for "Click only"
   r.player.pos = Math.min(pos, end); r.player.rate = r.bpm / bpm;
   if (old) { r.player.hand = old.hand; r.player.metronome = old.metronome; }
   setLoop(r, r.loopRange);
 }
+// Clicks per minute. Differs from the marked tempo in meters like 6/8, where a beat is a dotted quarter.
+const clickBpm = r => 60000 / r.unitMs * r.bpm / r.baseBpm;
 const spanAt = (r, t) => { let i = r.spans.length - 1; while (i > 0 && r.spans[i].t > t + 1) i--; return i; };
 const currentMeasure = r => r.player?.playing || r.measures[r.spans[spanAt(r, r.player.pos)]?.m]?.pg === r.page ? r.spans[spanAt(r, r.player.now)].m : Math.max(0, r.measures.findIndex(m => m.pg === r.page));
 
@@ -180,7 +183,7 @@ function start(r) {
   p.play(count); r.sync();
 }
 function toggle(r) {
-  if (r.isScan) { r.metro.on ? r.metro.stop() : r.metro.start(); r.sync(); return; }
+  if (r.isScan || r.clickOnly) { r.metro.on ? r.metro.stop() : r.metro.start(); r.sync(); return; }
   if (r.player.playing) r.player.pause();
   else {
     // Start from the page being looked at.
@@ -216,8 +219,20 @@ function drawLoop(r) {
 }
 function setBpm(r, v) {
   v = Math.max(20, Math.min(240, Math.round(v)));
-  if (r.isScan) { r.metro.bpm = v; r.saveInfo({ bpm: v }); } else { r.bpm = v; r.player.setRate(v / r.baseBpm); r.saveInfo({ tempo: v }); }
+  if (r.isScan) { r.metro.bpm = v; r.saveInfo({ bpm: v }); } else { r.bpm = v; r.metro.bpm = clickBpm(r); r.player.setRate(v / r.baseBpm); r.saveInfo({ tempo: v }); }
   return v;
+}
+
+// "Click only" is a steady metronome: it never moves the page and runs until stopped.
+function setMode(r, hand) {
+  const p = r.player, was = p.playing || r.metro.on, only = hand === 'click';
+  if (only !== !!r.clickOnly) {
+    p.pause(); r.metro.stop(); r.clickOnly = only; light(r, []);
+    r.stage.classList.toggle('click-only', only);
+    if (!only) p.hand = hand;
+    if (was) toggle(r);
+  } else if (!only) p.hand = hand;
+  drawTransport(r);
 }
 
 /* ---------- controls ---------- */
@@ -248,15 +263,15 @@ function drawTransport(r) {
       h('label', { class: 'field' }, 'Beats', h('select', { onchange: e => { m.beats = +e.target.value; m.n = 0; r.saveInfo({ beats: m.beats }); } }, [1, 2, 3, 4, 5, 6].map(n => h('option', { value: n, selected: n === m.beats }, n)))));
     return;
   }
-  const p = r.player;
+  const p = r.player, only = !!r.clickOnly, on = only ? r.metro.on : p.playing;
   r.bottom.replaceChildren(
-    iconBtn('rewind', 'Back to the start', () => { seek(r, p.loop ? p.loop[0] : 0); turnTo(r, r.measures[r.spans[spanAt(r, p.pos)].m].pg); }),
-    h('button', { class: 'play', type: 'button', 'aria-label': p.playing ? 'Pause' : 'Play', onclick: () => toggle(r) }, icon(p.playing ? 'pause' : 'play')),
+    iconBtn('rewind', 'Back to the start', () => { seek(r, p.loop ? p.loop[0] : 0); turnTo(r, r.measures[r.spans[spanAt(r, p.pos)].m].pg); }, { disabled: only }),
+    h('button', { class: 'play', type: 'button', 'aria-label': on ? 'Pause' : 'Play', onclick: () => toggle(r) }, icon(on ? 'pause' : 'play')),
     tempoBox(r, r.bpm),
-    h('div', { class: 'seg', role: 'group', 'aria-label': 'Hands the app plays' }, [[2, 'Left'], [0, 'Both'], [1, 'Right']].map(([v, t]) =>
-      h('button', { type: 'button', 'aria-pressed': String(p.hand === v), onclick: () => { p.hand = v; drawTransport(r); } }, t))),
-    h('button', { type: 'button', class: 'btn quiet', 'aria-pressed': String(p.metronome), onclick: () => { p.metronome = !p.metronome; drawTransport(r); } }, icon('metro'), h('span', {}, 'Click')),
-    h('button', { type: 'button', class: 'btn quiet', 'aria-pressed': String(!!r.loopRange), onclick: () => loopSheet(r) }, icon('loop'), h('span', {}, r.loopRange ? `${r.measures[r.loopRange[0]].n}–${r.measures[r.loopRange[1]].n}` : 'Loop')));
+    h('div', { class: 'seg', role: 'group', 'aria-label': 'What the app plays' }, [[2, 'Left'], [0, 'Both'], [1, 'Right'], ['click', 'Click only']].map(([v, t]) =>
+      h('button', { type: 'button', 'aria-pressed': String(only ? v === 'click' : p.hand === v), onclick: () => setMode(r, v) }, t))),
+    h('button', { type: 'button', class: 'btn quiet', 'aria-label': 'Click along with the notes', title: 'Click along with the notes', disabled: only, 'aria-pressed': String(p.metronome), onclick: () => { p.metronome = !p.metronome; drawTransport(r); } }, icon('metro'), h('span', {}, 'Click')),
+    h('button', { type: 'button', class: 'btn quiet', 'aria-label': r.loopRange ? 'Change loop' : 'Loop a section', title: 'Loop a section', disabled: only, 'aria-pressed': String(!!r.loopRange), onclick: () => loopSheet(r) }, icon('loop'), h('span', {}, r.loopRange ? `${r.measures[r.loopRange[0]].n}–${r.measures[r.loopRange[1]].n}` : 'Loop')));
 }
 function loopSheet(r) {
   const opts = sel => r.measures.map((m, i) => h('option', { value: i, selected: i === sel }, m.n)), cur = currentMeasure(r);
