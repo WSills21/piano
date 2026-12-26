@@ -2,16 +2,16 @@
 const FILES = {
  "index.html": "6ade045d8d30",
  "manifest.webmanifest": "844a2db3fb3b",
- "css/app.css": "11630f6c7014",
- "js/app.js": "4c2ef5d48105",
+ "css/app.css": "7cd37427d0d6",
+ "js/app.js": "e1f134ae647b",
  "js/db.js": "9aed49faa435",
  "js/engine-worker.js": "04e52dc095e9",
  "js/engine.js": "08b337fadc95",
- "js/engrave.js": "bed618e44d5b",
- "js/ink.js": "251df7e76916",
+ "js/engrave.js": "218c502b4df9",
+ "js/ink.js": "7c500b73dd0b",
  "js/pitch.js": "d27013889265",
  "js/player.js": "04c0dfa5b5de",
- "js/reader.js": "1e1288213f5f",
+ "js/reader.js": "ba2bfc314e94",
  "js/scan.js": "4ea1236aa16d",
  "js/tools.js": "92c3acd2a57a",
  "js/ui.js": "3866c12feaea",
@@ -45,7 +45,7 @@ const FILES = {
  "vendor/verovio/verovio-module.mjs": "4fc4601c14bc",
  "vendor/verovio/verovio.mjs": "911d51e1dd6b"
 };
-const CACHE = 'piano-967b3f5316';
+const CACHE = 'piano-09e858c713';
 
 // Keep a full offline copy. Only files whose contents changed are downloaded again.
 self.addEventListener('install', e => e.waitUntil((async () => {

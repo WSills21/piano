@@ -247,6 +247,7 @@ async function settings() {
   const d = sheet('Backup and help', h('h3', {}, 'Backup'), h('p', {}, 'Scans, imports, markings and setlists are kept only on this device. Save a backup to Files or iCloud Drive now and then, and always before deleting the app.'), slot,
     h('p', { class: 'note' }, `${last ? `Last backup ${last}.` : 'No backup yet.'} ${use?.usage ? `Using ${Math.max(1, Math.round(use.usage / 1e6))} MB.` : ''} ${safe ? 'Storage is protected from automatic cleanup.' : ''}`),
     h('h3', {}, 'Turning pages'), h('p', {}, 'Swipe, tap the left or right edge, or use a Bluetooth page-turn pedal set to arrow keys or Page Up and Page Down.'),
+    h('h3', {}, 'Finger numbers'), h('p', {}, 'Open a piece, tap the pencil, choose 1 to 5, then tap a note. Yours are blue and replace the printed number on that note. Turn printed numbers off under Display.'),
     h('h3', {}, 'Practice'), h('p', {}, 'Tap a measure to start from there. Choose Left or Right to hear one hand while you play the other. Click adds a metronome and counts you in for one measure. Click only gives a steady beat at the song’s tempo until you stop it.'),
     h('p', { class: 'note' }, 'Music engraving by Verovio (LGPL-3.0).'));
 }

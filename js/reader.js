@@ -28,6 +28,7 @@ export async function openReader(opts) {
     if (R !== r) return;
     r.file = file;
     r.ink = new Ink(strokes ?? [], s => db.put('ink', piece.id, s).catch(fail)); r.ink.onchange = () => r.marking && drawPalette(r);
+    r.ink.onmiss = () => toast('Tap right on a note to give it a finger number.');
     if (isScan) {
       r.metro = new Metronome(piece.bpm ?? 80, piece.beats ?? 4);
       r.urls = file.pages.map(p => URL.createObjectURL(new Blob([p.buf], { type: 'image/jpeg' })));
@@ -125,14 +126,15 @@ function show(r) {
     const el = h('div', { class: 'page', style: `width:${W}px;height:${H}px` });
     r.cursor = h('div', { class: 'cursor' }); r.loopEl = h('div', { class: 'loops' });
     el.append(r.loopEl, r.cursor, r.pages[r.page]); r.pageEl.replaceChildren(el);
-    const o = el.getBoundingClientRect(); r.boxes = [];
+    const o = el.getBoundingClientRect(), notes = [], printed = new Map([...el.querySelectorAll('g.fing[data-startid]')].map(f => [f.dataset.startid.replace('#', ''), f])); r.boxes = [];
     r.measures.forEach((m, i) => {
       if (m.pg !== r.page) return;
       const staves = [...m.el.querySelectorAll('g.staff')], lines = s => [...s.children].filter(c => c.tagName === 'path').map(c => c.getBoundingClientRect());
       const a = lines(staves[0]), z = lines(staves.at(-1)); if (!a.length) return;
-      r.boxes.push({ i, x: a[0].left - o.left, y: a[0].top - o.top, w: a[0].width, h: Math.max(8, a.at(-1).top - a[0].top), bottom: z.at(-1).bottom - o.top });
+      r.boxes.push({ i, x: a[0].left - o.left, y: a[0].top - o.top, w: a[0].width, h: Math.max(8, a.at(-1).top - a[0].top), bottom: z.at(-1).bottom - o.top, staves: staves.map(s => (lines(s).at(-1)?.bottom ?? z.at(-1).bottom) - o.top) });
+      staves.forEach((s, j) => s.querySelectorAll('g.note').forEach((n, k) => { const q = (n.querySelector('g.notehead') ?? n).getBoundingClientRect(); notes.push({ m: i, s: j, k, el: n, x: q.left - o.left + q.width / 2, y: q.top - o.top + q.height / 2, printed: printed.get(n.id) }); }));
     });
-    r.ink.attach(el, scoreFrame(r.boxes));
+    r.ink.attach(el, scoreFrame(r.boxes, notes, o));
     placeCursor(r, r.player.now); drawLoop(r);
   }
   r.stage.classList.toggle('no-fingers', !showFingers());
@@ -288,7 +290,7 @@ function settings(r) {
   const shift = d => { r.transpose = d === 0 ? 0 : Math.max(-11, Math.min(11, r.transpose + d)); keyText(); r.saveInfo({ transpose: r.transpose }); run(); };
   keyText();
   sheet('Display',
-    h('label', { class: 'setting' }, h('span', {}, 'Finger numbers'), h('input', { type: 'checkbox', class: 'switch', role: 'switch', checked: showFingers(), onchange: e => {
+    h('label', { class: 'setting' }, h('span', {}, 'Printed finger numbers'), h('input', { type: 'checkbox', class: 'switch', role: 'switch', checked: showFingers(), onchange: e => {
       localStorage.fingers = e.target.checked ? 'on' : 'off'; r.stage.classList.toggle('no-fingers', !e.target.checked);
     } })),
     h('div', { class: 'setting' }, h('span', {}, 'Note size'), h('div', { class: 'stepper' }, iconBtn('minus', 'Smaller notes', () => resize(-6)), size, iconBtn('plus', 'Larger notes', () => resize(6)))),
@@ -301,12 +303,13 @@ function setMarking(r, on) {
   r.marking = on; r.ink.active = on; r.stage.classList.toggle('marking', on); r.sync();
 }
 function drawPalette(r) {
-  const k = r.ink, pick = t => { k.tool = t; drawPalette(r); };
+  const k = r.ink, pick = t => { if (typeof t === 'number' && typeof k.tool !== 'number') toast(r.isScan ? 'Tap the page where you want the number. Tap it again to remove it.' : 'Tap a note to number it. Tap it again to remove the number.'); k.tool = t; drawPalette(r); };
   r.bottom.replaceChildren(
     h('div', { class: 'swatches', role: 'group', 'aria-label': 'Pen' }, [['pencil', 'Pencil'], ['red', 'Red pen'], ['blue', 'Blue pen'], ['highlight', 'Highlighter']].map(([c, t]) =>
       h('button', { type: 'button', class: 'sw ' + c, 'aria-label': t, title: t, 'aria-pressed': String(k.tool === c), onclick: () => pick(c) }))),
-    h('button', { type: 'button', class: 'btn quiet', 'aria-pressed': String(k.tool === 'erase'), onclick: () => pick('erase') }, icon('erase'), 'Eraser'),
-    h('button', { type: 'button', class: 'btn quiet', disabled: !k.undoList.length, onclick: () => k.undo() }, icon('undo'), 'Undo'),
+    h('div', { class: 'seg fingers', role: 'group', 'aria-label': 'Finger number' }, [1, 2, 3, 4, 5].map(n => h('button', { type: 'button', 'aria-label': `Finger ${n}`, title: `Finger ${n}`, 'aria-pressed': String(k.tool === n), onclick: () => pick(n) }, n))),
+    h('button', { type: 'button', class: 'btn quiet', 'aria-label': 'Eraser', title: 'Eraser', 'aria-pressed': String(k.tool === 'erase'), onclick: () => pick('erase') }, icon('erase'), h('span', {}, 'Eraser')),
+    h('button', { type: 'button', class: 'btn quiet', 'aria-label': 'Undo', title: 'Undo', disabled: !k.undoList.length, onclick: () => k.undo() }, icon('undo'), h('span', {}, 'Undo')),
     h('button', { type: 'button', class: 'btn quiet', disabled: !k.strokes.length, onclick: async () => { if (await confirmSheet('Erase all markings?', 'This clears every mark on this piece. You can undo it until you close the piece.', 'Erase all')) k.clear(); } }, 'Erase all'),
     h('button', { type: 'button', class: 'btn primary push', onclick: () => setMarking(r, false) }, 'Done'));
 }

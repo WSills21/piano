@@ -3,7 +3,7 @@ const base = { svgAdditionalAttribute: ['staff@n', 'measure@n'], footer: 'none',
 
 export function layoutOptions(width, height, scale, transpose = 0) {
   return {
-    ...base, scale, header: 'auto', transpose: transpose ? String(transpose) : '',
+    ...base, svgAdditionalAttribute: [...base.svgAdditionalAttribute, 'fing@startid'], scale, header: 'auto', transpose: transpose ? String(transpose) : '',
     pageWidth: Math.round(width * 100 / scale), pageHeight: Math.round(height * 100 / scale),
     pageMarginLeft: 60, pageMarginRight: 60, pageMarginTop: 30, pageMarginBottom: 30,
     adjustPageHeight: false, adjustPageWidth: false, justifyVertically: true,
