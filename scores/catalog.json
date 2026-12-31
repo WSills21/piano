@@ -14,6 +14,21 @@
   "added": "2026-12-24"
  },
  {
+  "id": "auld-lang-syne",
+  "title": "Auld Lang Syne",
+  "composer": "Traditional",
+  "genre": "Holiday",
+  "level": 2,
+  "tags": [
+   "F major",
+   "left-hand chords",
+   "pickup notes",
+   "New Year"
+  ],
+  "about": "Full three-note chords in the left hand. They stay close together, so move only the fingers that change. The chorus starts at measure 9, where the chords double up.",
+  "added": "2026-12-31"
+ },
+ {
   "id": "c-major-scale",
   "title": "C Major Scale",
   "composer": "Traditional",

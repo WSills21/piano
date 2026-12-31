@@ -1,0 +1,15 @@
+title: Auld Lang Syne
+composer: Traditional
+genre: Holiday
+level: 2
+tags: F major, left-hand chords, pickup notes, New Year
+key: -1
+time: 4/4
+pickup: 1
+tempo: 84
+marking: Warmly
+about: Full three-note chords in the left hand. They stay close together, so move only the fingers that change. The chorus starts at measure 9, where the chords double up.
+R: !mp C4q:1 | F4q.:2 F4e F4q A4:4 | G4q.:3 F4e:2 G4q:3 A4:4 | F4q.:1 F4e A4q:2 C5:4 | D5h.:5 D5q | C5q.:4 A4e:2 A4q F4:1 | G4q.:4 F4e:3 G4q:4 A4:5 | F4q.:3 D4e:2 D4q C4:1 | F4h.:2 !mf D5q:5
+R: C5q.:4 A4e:2 A4q F4:1 | G4q.:2 F4e:1 G4q:2 D5:5 | C5q.:4 A4e:2 A4q C5:4 | D5h.:5 D5q | !f C5q.:4 A4e:2 A4q F4:1 | G4q.:4 F4e:3 G4q:4 A4:5 | !mp F4q.:3 D4e:2 D4q C4:1 | F4h.:2
+L: rq | [F3 A3 C4]w:5,3,1 | [E3 G3 C4]:5,3,1 | [F3 A3 C4]:5,3,1 | [F3 Bb3 D4]:5,2,1 | [F3 A3 C4]:5,3,1 | [E3 G3 C4]:5,3,1 | [D3 F3 Bb3]h:5,3,1 [C3 E3 G3]:5,3,1 | [F3 A3 C4]w:5,3,1
+L: [F3 A3 C4]h:5,3,1 [F3 A3 C4] | [E3 G3 C4]:5,3,1 [E3 G3 C4] | [F3 A3 C4]:5,3,1 [F3 A3 C4] | [F3 Bb3 D4]:5,2,1 [F3 Bb3 D4] | [F3 A3 C4]:5,3,1 [F3 A3 C4] | [E3 G3 C4]:5,3,1 [E3 G3 C4] | [D3 F3 Bb3]:5,3,1 [C3 E3 G3]:5,3,1 | [F3 A3 C4]h.:5,3,1
